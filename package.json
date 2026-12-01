@@ -75,7 +75,7 @@
     "nuqs": "^2.10.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-email": "^6.11.3",
+    "react-email": "^6.11.17",
     "react-hook-form": "^7.90.0",
     "react-hotkeys-hook": "^5.3.3",
     "resend": "^6.34.1",
