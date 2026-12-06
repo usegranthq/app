@@ -31,12 +31,16 @@ const sendEmail = async (data: SendEmailParams) => {
 
   const mailer = new Resend(env.RESEND_API_KEY);
 
-  await mailer.emails.send({
+  const { error } = await mailer.emails.send({
     from: env.EMAIL_FROM,
     to: data.to,
     subject: data.subject,
     react: data.template,
   });
+
+  if (error) {
+    throw new Error(`Failed to send email: ${error.name}: ${error.message}`);
+  }
 };
 
 interface SendLoginEmailParams {

@@ -30,7 +30,7 @@ const traceExporter = new OTLPTraceExporter({
 });
 
 const logExporter = new OTLPLogExporter({
-  url: `https:/${env.OTEL_DOMAIN}/v1/logs`,
+  url: `https://${env.OTEL_DOMAIN}/v1/logs`,
   headers: {
     Authorization: `Bearer ${env.OTEL_API_TOKEN}`,
     'X-Axiom-Dataset': env.OTEL_AXIOM_DATASET,
