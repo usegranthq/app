@@ -7,6 +7,8 @@ on:
 
 env:
   NODE_VERSION: 24
+  HURL_VERSION: 8.1.0
+  HURL_SHA256: c56222c8923d3940533ac3d7085f66cb6fa6c05639f33aaeef8d857ab70622f9
   DATABASE_URL: postgres://postgres:postgres@localhost:5433/grant_hq
 
 jobs:
@@ -32,10 +34,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -72,6 +74,14 @@ jobs:
             OTEL_DOMAIN=xxx
             OTEL_API_TOKEN=xxx
             OTEL_AXIOM_DATASET=xxx
+
+      - name: Install hurl
+        run: |
+          curl --fail --location --remote-name "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl_${HURL_VERSION}_amd64.deb"
+          echo "${HURL_SHA256}  hurl_${HURL_VERSION}_amd64.deb" | sha256sum --check
+          sudo apt-get install --yes "./hurl_${HURL_VERSION}_amd64.deb"
+          rm "hurl_${HURL_VERSION}_amd64.deb"
+          hurl --version
 
       - name: Install dependencies
         run: npm ci
